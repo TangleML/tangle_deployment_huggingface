@@ -7,6 +7,9 @@ WORKDIR /app
 
 RUN git clone https://github.com/TangleML/tangle-ui.git . && git checkout stable_huggingface_2026-11
 
+# Applying the UI overlay. Note the trailing slashes which are needed to ensure files are properly merged.
+COPY ui_overlay/ /app/
+
 RUN pnpm install
 RUN echo VITE_GIT_COMMIT="$(git rev-parse --short HEAD | tr -d "\n")" >.env
 RUN echo VITE_COMPONENT_LIBRARY_URL_DEFAULT_VALUE="https://raw.githubusercontent.com/Cloud-Pipelines/pipeline_components/refs/heads/stable_huggingface/pipeline_component_library.with_texts.yaml" >>.env

@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Launcher Annotation Configuration",
+  "cloud_provider": {
+    "annotation": "cloud-pipelines.net/orchestration/cloud_provider",
+    "type": "string",
+    "title": "Cloud provider"
+  },
+  "launcher_annotation_schemas": {
+    "huggingface": {
+      "type": "object",
+      "title": "HuggingFace Job configuration",
+      "x-label": "HuggingFace",
+      "properties": {
+        "tangleml.com/launchers/huggingface/hardware_flavor": {
+          "type": "string",
+          "title": "Hardware flavor",
+          "description": "HuggingFace Job hardware flavor. See https://huggingface.co/docs/huggingface_hub/main/en/guides/jobs",
+          "enum": [
+            "cpu-basic",
+            "cpu-upgrade",
+            "cpu-performance",
+            "cpu-xl",
+            "t4-small",
+            "t4-medium",
+            "a10g-small",
+            "a10g-large",
+            "a10g-largex2",
+            "a10g-largex4",
+            "a100-large",
+            "a100x4",
+            "a100x8",
+            "h200",
+            "h200x2",
+            "h200x4",
+            "h200x8",
+            "rtx-pro-6000",
+            "rtx-pro-6000x2",
+            "rtx-pro-6000x4",
+            "rtx-pro-6000x8",
+            "l4x1",
+            "l4x4",
+            "l40sx1",
+            "l40sx4",
+            "l40sx8"
+          ],
+          "x-enum-labels": {
+            "cpu-basic": "CPU Basic",
+            "cpu-upgrade": "CPU Upgrade",
+            "cpu-performance": "CPU Performance",
+            "cpu-xl": "CPU XL",
+            "t4-small": "Nvidia T4 - small",
+            "t4-medium": "Nvidia T4 - medium",
+            "a10g-small": "Nvidia A10G - small",
+            "a10g-large": "Nvidia A10G - large",
+            "a10g-largex2": "2x Nvidia A10G - large",
+            "a10g-largex4": "4x Nvidia A10G - large",
+            "a100-large": "Nvidia A100 - large",
+            "a100x4": "4x Nvidia A100",
+            "a100x8": "8x Nvidia A100",
+            "h200": "Nvidia H200",
+            "h200x2": "Nvidia H200",
+            "h200x4": "Nvidia H200",
+            "h200x8": "Nvidia H200",
+            "rtx-pro-6000": "Nvidia RTX PRO 6000",
+            "rtx-pro-6000x2": "Nvidia RTX PRO 6000",
+            "rtx-pro-6000x4": "Nvidia RTX PRO 6000",
+            "rtx-pro-6000x8": "Nvidia RTX PRO 6000",
+            "l4x1": "1x Nvidia L4",
+            "l4x4": "4x Nvidia L4",
+            "l40sx1": "1x Nvidia L40S",
+            "l40sx4": "4x Nvidia L40S",
+            "l40sx8": "8x Nvidia L40S"
+          },
+          "x-allow-custom-value": true
+        }
+      }
+    }
+  },
+  "common_annotations": {
+    "type": "object",
+    "title": "Common Annotations",
+    "properties": {
+      "editor.position": {
+        "type": "string",
+        "title": "Node position",
+        "x-type": "json"
+      },
+      "display_name": {
+        "type": "string",
+        "title": "Display Name",
+        "x-type": "string",
+        "inclusiveMaximum": 100
+      },
+      "zIndex": {
+        "type": "integer",
+        "title": "Z-Index",
+        "x-type": "string",
+        "inclusiveMinimum": -100,
+        "inclusiveMaximum": 100
+      }
+    }
+  }
+}

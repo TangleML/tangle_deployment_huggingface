@@ -14,12 +14,15 @@ from .. import component_structures as structures
 from . import container_component_utils
 from . import interfaces
 
-
 _logger = logging.getLogger(__name__)
 
 _MAX_INPUT_VALUE_SIZE = 10000
 
 _CONTAINER_FILE_NAME = "data"
+
+JOB_HARDWARE_FLAVOR_ANNOTATION_KEY = (
+    "tangleml.com/launchers/huggingface/hardware_flavor"
+)
 
 
 class HuggingFaceJobsContainerLauncher(
@@ -273,6 +276,8 @@ exit "$exit_code"
         if self._hf_job_token:
             secrets["HF_TOKEN"] = self._hf_job_token
 
+        flavor = (annotations or {}).get(JOB_HARDWARE_FLAVOR_ANNOTATION_KEY)
+
         command_line = list(resolved_cmd.command or []) + list(resolved_cmd.args or [])
         command_line = ["sh", "-c", artifact_uploader_script] + command_line
         job = self._api_client.run_job(
@@ -282,7 +287,7 @@ exit "$exit_code"
             timeout=self._job_timeout,
             namespace=self._namespace,
             secrets=secrets,
-            # flavor=...,
+            flavor=flavor,
         )
 
         _logger.info(f"Launched HF Job {job.id=}, {job.url=}")
