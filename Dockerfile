@@ -68,6 +68,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Installing HuggingFace. Needs to be done after uv sync
 # Pinning the version since HF makes breaking changes
 RUN uv pip install huggingface_hub[oauth]==2.4.0
+# Temporary downgrading FastAPI to fix the breaking change: https://github.com/fastapi/fastapi/discussions/15791
+RUN uv pip install fastapi[standard]==0.136
 
 # Place executables in the environment at the front of the path
 ENV PATH="/app/backend/.venv/bin:$PATH"
